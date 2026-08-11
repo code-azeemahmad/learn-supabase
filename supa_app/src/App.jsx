@@ -28,15 +28,17 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#181818] flex items-center justify-center">
-        <p className="text-gray-300">Loading...</p>
+      <div className="min-h-screen bg-surface flex flex-col items-center justify-center gap-3">
+        <div className="w-8 h-8 border-3 border-outline-variant border-t-primary rounded-full animate-spin" />
+        <p className="text-on-surface-variant text-sm font-medium">Loading application...</p>
       </div>
     );
   }
 
   return (
-    <>
-      <div>{session ? <TaskManager /> : <Auth />}</div>
-    </>
+    <div className="min-h-screen bg-surface text-on-surface">
+      {session ? <TaskManager /> : <Auth />}
+    </div>
   );
 }
+
